@@ -119,26 +119,6 @@ const ProjectsSection = () => {
       }
     });
 
-    // Horizontal scroll for desktop
-    const cards = gsap.utils.toArray('.project-card') as HTMLElement[];
-    const scrollContainer = scrollContainerRef.current;
-    
-    if (scrollContainer && window.innerWidth >= 768) {
-      const totalWidth = cards.length * 400; // card width + gap
-      
-      gsap.to(cards, {
-        xPercent: -100 * (cards.length - 1),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: scrollContainer,
-          pin: true,
-          scrub: 1,
-          snap: 1 / (cards.length - 1),
-          end: () => `+=${totalWidth}`
-        }
-      });
-    }
-
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
@@ -161,20 +141,8 @@ const ProjectsSection = () => {
           </span>
         </h2>
 
-        {/* Desktop Horizontal Scroll */}
-        <div 
-          ref={scrollContainerRef}
-          className="hidden md:block overflow-hidden"
-        >
-          <div className="flex gap-8" style={{ width: `${projects.length * 400}px` }}>
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </div>
-
-        {/* Mobile Vertical Stack */}
-        <div className="md:hidden space-y-8">
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
@@ -205,15 +173,14 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
     const handleMouseEnter = () => {
       gsap.to(card, {
-        scale: 1.05,
-        y: -10,
+        scale: 1.02,
+        y: -8,
         duration: 0.3,
         ease: 'power2.out'
       });
       
       gsap.to(card.querySelector('.project-glow'), {
-        opacity: 1,
-        scale: 1.1,
+        opacity: 0.6,
         duration: 0.3
       });
     };
@@ -228,7 +195,6 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       
       gsap.to(card.querySelector('.project-glow'), {
         opacity: 0,
-        scale: 1,
         duration: 0.3
       });
     };
@@ -245,23 +211,22 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <div 
       ref={cardRef}
-      className="project-card relative w-full md:w-80 h-96 glass-card overflow-hidden cursor-pointer group"
+      className="project-card relative w-full h-[480px] glass-card overflow-hidden cursor-pointer group"
     >
       {/* Glow Effect */}
-      <div className="project-glow absolute inset-0 bg-gradient-glow opacity-0 -z-10" />
+      <div className="project-glow absolute inset-0 bg-gradient-primary opacity-0 rounded-2xl" />
       
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-56 overflow-hidden rounded-t-2xl">
         <img 
           src={project.image}
           alt={project.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="p-6 space-y-4">
+      <div className="p-6 space-y-4 relative z-10">
         <h3 className="text-xl font-semibold text-gradient">
           {project.title}
         </h3>
@@ -275,7 +240,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           {project.tech.map((tech) => (
             <span 
               key={tech}
-              className="px-3 py-1 text-xs bg-muted/50 text-foreground/80 rounded-full"
+              className="px-3 py-1 text-xs glass-card text-foreground/80 rounded-full"
             >
               {tech}
             </span>
@@ -286,14 +251,14 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         <div className="flex gap-4 pt-2">
           <a 
             href={project.github}
-            className="flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-smooth hover:neon-glow"
+            className="flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-smooth hover:neon-glow"
           >
             <GithubLogo size={16} />
             Code
           </a>
           <a 
             href={project.live}
-            className="flex items-center gap-2 text-sm text-foreground/70 hover:text-foreground transition-smooth hover:neon-glow"
+            className="flex items-center gap-2 text-sm text-foreground/70 hover:text-accent transition-smooth hover:neon-glow"
           >
             <ArrowUpRight size={16} />
             Live Demo
