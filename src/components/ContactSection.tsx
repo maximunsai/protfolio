@@ -153,7 +153,7 @@ const ContactSection = () => {
     {
       icon: EnvelopeSimple,
       label: 'Email',
-      href: 'mailto:contact@example.com',
+      href: 'mailto:saireddy4080@gmail.com',
       color: 'hover:text-green-400'
     }
   ];

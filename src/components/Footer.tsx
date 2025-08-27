@@ -174,9 +174,6 @@ const Footer = () => {
           <p className="text-foreground/60 text-sm">
             © 2024 Sai Kiran. All rights reserved.
           </p>
-          <p className="text-foreground/60 text-sm flex items-center gap-1">
-            Made with <Heart size={16} className="text-red-400" /> using React & GSAP
-          </p>
         </div>
       </div>
     </footer>

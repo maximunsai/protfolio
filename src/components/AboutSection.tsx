@@ -9,7 +9,7 @@ import {
   Palette, 
   Database 
 } from 'phosphor-react';
-import profileImage from '../assets/profile.jpg';
+import profileImage from '../assets/profile.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
